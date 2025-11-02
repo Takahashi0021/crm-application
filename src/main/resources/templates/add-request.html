@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Add Request</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Add New Request</h1>
+
+    <form th:action="@{/add-request}" th:object="${request}" method="post">
+        <div class="mb-3">
+            <label for="userName" class="form-label">User Name</label>
+            <input type="text" class="form-control" id="userName" th:field="*{userName}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="phone" class="form-label">Phone</label>
+            <input type="text" class="form-control" id="phone" th:field="*{phone}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="courseId" class="form-label">Course</label>
+            <select class="form-control" id="courseId" name="courseId" required>
+                <option value="">Select a course</option>
+                <option th:each="course : ${courses}"
+                        th:value="${course.id}"
+                        th:text="${course.name + ' - $' + course.price}">
+                </option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="commentary" class="form-label">Commentary</label>
+            <textarea class="form-control" id="commentary" th:field="*{commentary}" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Add Request</button>
+        <a th:href="@{/}" class="btn btn-secondary">Cancel</a>
+    </form>
+
+    <div class="mt-4" th:if="${courses}">
+        <h5>Debug: Loaded Courses</h5>
+        <ul>
+            <li th:each="course : ${courses}"
+                th:text="${course.id + ': ' + course.name + ' - $' + course.price}">
+            </li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>

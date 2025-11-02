@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Processed Applications</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Processed Applications</h1>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>User Name</th>
+                <th>Course</th>
+                <th>Phone</th>
+                <th>Operators</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="request : ${requests}">
+                <td th:text="${request.id}"></td>
+                <td th:text="${request.userName}"></td>
+                <td th:text="${request.course.name}"></td>
+                <td th:text="${request.phone}"></td>
+                <td>
+                            <span th:each="operator : ${request.operators}"
+                                  class="badge bg-info me-1"
+                                  th:text="${operator.name + ' ' + operator.surname}"></span>
+                </td>
+                <td>
+                    <a th:href="@{/request/{id}(id=${request.id})}" class="btn btn-primary btn-sm">View</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

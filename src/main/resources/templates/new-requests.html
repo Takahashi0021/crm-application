@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>New Requests</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">CRM System</a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="/">All Applications</a>
+            <a class="nav-link" href="/new-requests">New Requests</a>
+            <a class="nav-link" href="/processed-requests">Processed Applications</a>
+            <a class="nav-link" href="/add-request">Add Request</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h1>New Requests</h1>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>User Name</th>
+                <th>Course</th>
+                <th>Phone</th>
+                <th>Commentary</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="request : ${requests}">
+                <td th:text="${request.id}"></td>
+                <td th:text="${request.userName}"></td>
+                <td th:text="${request.course?.name}">No Course</td>
+                <td th:text="${request.phone}"></td>
+                <td th:text="${request.commentary}"></td>
+                <td>
+                    <a th:href="@{/request/{id}(id=${request.id})}" class="btn btn-warning btn-sm">Process</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
